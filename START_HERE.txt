@@ -1,0 +1,26 @@
+TAKEDA 2030  |  PEOPLE AND CAPABILITIES
+
+Extract the whole ZIP, then open index.html in a current browser.
+Keep the folders together. No installation or sign-in is required.
+
+Use the chapter names or the left and right arrows. Press F for full screen on desktop.
+Nine chapters: People, seven decisions (Choose, Discover, Deploy, Grow, Lead, Recognize,
+Stronger) and Our plan. For a short discussion, go from People to Deploy, Lead, Stronger and Our plan.
+In each decision, choose a call to see its outcome. Choose it again to return to the brief.
+New case changes the circumstances ("What if ...?"). In the room shows what each person
+sees, every call compared, and prepared questions with their answers.
+How we'd do it opens the proposal, owners and measures. Evidence opens all 55 sources.
+Our plan includes the executive decision brief and measurement plan, ready to print.
+
+All wording comes from the files in content/, unchanged from Takeda 2030 Hirameki V3.
+Edit text there; the presentation builds its chapters from those files (story.js).
+People and events in the scenarios are fictional. The trial, time budget and measures are
+proposals for discussion. No AI service is used; all answers are prepared in advance.
+3D scenes use WebGL 2 where available. Other devices use rendered views with the same choices.
+The presentation works offline. External source links require internet access.
+
+GITHUB PAGES
+Publish the contents of this folder with index.html at the site root (.nojekyll is included).
+Either: Settings > Pages > Deploy from a branch (root), or use the included workflow
+.github/workflows/pages.yml with Settings > Pages > Source: GitHub Actions.
+Use a hosting location approved for the intended audience.

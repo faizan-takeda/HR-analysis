@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Takeda 2030 | Executive decision brief and measurement plan</title>
+<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="style.css">
+<style>
+body{max-width:980px;margin:auto;padding:30px 44px 40px}header{padding:0 0 16px;height:auto}img{width:92px}nav{gap:18px}nav button{color:var(--red)}.eyebrow{margin-top:28px}h1{font-size:45px;margin:14px 0}h1 em{display:inline}h2{font-size:21px;margin:22px 0 6px;letter-spacing:-.025em}p{font-size:16px;line-height:1.45;margin-bottom:8px}ol{font-size:16px;line-height:1.45;margin:0 0 8px;padding-left:22px}table{border-collapse:collapse;width:100%;margin-top:12px;font-size:15px;text-align:left}td,th{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f3f5}td:first-child{font-weight:bold;width:21%}aside{border-left:3px solid var(--red);padding:0 0 0 16px;margin:18px 0}small{display:block;font-size:13px;border-top:1px solid var(--line);margin-top:18px;padding-top:12px;color:var(--gray)}.wide{font-size:13px}.wide td:first-child{width:14%}section+section{margin-top:44px;border-top:1px solid var(--line)}
+@media screen and (max-width:650px){body{padding:18px}h1{font-size:36px}img{width:74px}table,tbody,tr,td{display:block}thead{display:none}td,td:first-child,.wide td:first-child{width:auto;padding:6px 0;border:none}td:first-child{color:var(--red);margin-top:10px}}
+@page{size:A4;margin:14mm}
+@media print{nav{display:none}body{padding:0}header{padding-bottom:10px}h1{font-size:30pt;margin:8px 0}h2{font-size:14pt;margin-top:14px}p,ol,table{font-size:10pt;line-height:1.35}.wide{font-size:8.5pt}small{font-size:9pt}td,th{padding:7px}.eyebrow{margin-top:16px}aside{margin:12px 0}section+section{break-before:page;border:none;margin:0}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<header><img src="assets/logo.png" alt="Takeda"><nav><a href="index.html#flywheel">Our plan</a><button onclick="print()">Print brief</button></nav></header>
+<section id="decision"></section>
+<section id="measures"></section>
+<script src="content/chapters.js"></script><script src="content/plan.js"></script><script src="content/plan-depth.js"></script><script src="content/measures.js"></script>
+<script>
+const T=window.T2030,P=T.plan,e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('decision').innerHTML=
+'<div class="eyebrow">People and capabilities &nbsp; / &nbsp; Executive decision brief</div><h1>Seven decisions. <em>Three places to prove it.</em></h1>'+
+'<p>'+e(P.why.text)+'</p><h2>'+e(P.ask.title)+'</h2><ol>'+P.ask.items.map(x=>'<li>'+e(x)+'</li>').join('')+'</ol><aside><p>'+e(P.ask.not)+'</p></aside>'+
+'<h2>The rule</h2><p><b>'+e(P.rule.name)+'.</b> '+e(P.rule.text)+'</p>'+
+'<h2>Three proving grounds</h2><table class="wide"><thead><tr><th>Ground</th><th>Where</th><th>What changes</th><th>What comes back</th><th>Owner</th></tr></thead><tbody>'+P.grounds.map(g=>'<tr><td>'+e(g.name)+'</td><td>'+e(g.where)+'</td><td>'+e(g.work)+'</td><td>'+g.results.map(e).join('<br>')+'</td><td>'+e(g.owner)+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px">'+e(P.across)+'</p>'+
+'<h2>The first 90 days</h2>'+P.first90.map(x=>'<p><b>'+e(x.when)+' · '+e(x.title)+'</b> &nbsp; '+e(x.text)+'</p>').join('')+
+'<h2>At day 90, each ground returns with one recommendation</h2><p>'+P.gates.map(g=>'<b>'+e(g.name)+'</b> '+e(g.text)).join(' ')+'</p>'+
+'<h2>The road to 2032</h2><table><tbody>'+P.roadmap.map(r=>'<tr><td>'+e(r.when)+'</td><td><b>'+e(r.title)+'</b>. '+r.points.map(e).join('. ')+'.</td></tr>').join('')+'</tbody></table>'+
+'<small>Proposed for discussion. Scenes and people in the experience are fictional. External findings are stated with their settings and limits in the evidence library. No financial benefit is estimated: Takeda baselines are set in the first 30 days. A training result confers no production authority; qualification, release and local employment rules are unchanged.</small>';
+document.getElementById('measures').innerHTML=
+'<div class="eyebrow">People and capabilities &nbsp; / &nbsp; Business value and measurement plan</div><h1>How we would know. <em>Thirteen measures.</em></h1>'+
+'<p>'+e(T.planDepth.value.intro)+'</p><table class="wide"><thead><tr><th>Measure</th><th>Purpose</th><th>How we calculate it</th><th>Baseline</th><th>Owner and review</th><th>Watch for</th></tr></thead><tbody>'+
+T.measures.map(m=>'<tr><td>'+m.id+' '+e(m.name)+'</td><td>'+e(m.purpose)+'</td><td>'+e(m.calc)+'</td><td>'+e(m.baseline)+'</td><td>'+e(m.owner)+'. '+e(m.cadence)+'.</td><td>'+e(m.watch)+'</td></tr>').join('')+'</tbody></table>'+
+'<h2>Where the value comes from</h2><table><tbody>'+T.planDepth.value.rows.map(r=>'<tr><td>'+e(r.lever)+'</td><td>'+e(r.logic)+' <i>Measures: '+r.measures.join(', ')+'.</i></td></tr>').join('')+'</tbody></table>'+
+'<small>Measures describe teams and processes. None is used to score an individual, and none is tied to pay in the trial. Team-level results are reported only above a minimum group size.</small>';
+</script>
+</body></html>
