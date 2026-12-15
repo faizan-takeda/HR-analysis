@@ -21,6 +21,6 @@ The presentation works offline. External source links require internet access.
 
 GITHUB PAGES
 Publish the contents of this folder with index.html at the site root (.nojekyll is included).
-Either: Settings > Pages > Deploy from a branch (root), or use the included workflow
-.github/workflows/pages.yml with Settings > Pages > Source: GitHub Actions.
+Settings > Pages > Deploy from a branch: main, folder / (root).
+Live at https://faizan-takeda.github.io/HR-analysis/
 Use a hosting location approved for the intended audience.
