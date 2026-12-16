@@ -83,7 +83,7 @@ function TopBar() {
       <label class="check"><input type="checkbox" checked={a.vol.browserVoice} onChange={e => setV('browserVoice', e.target.checked)} /> Read unrecorded text with this device’s voice</label>
       <h4>Motion and quality</h4>
       <label class="check"><input type="checkbox" checked={s.reducedMotion} onChange={e => { app.world.director.setReduced(e.target.checked); set({ reducedMotion: e.target.checked }); }} /> Reduce motion (cut between places instead of flying)</label>
-      <label>Picture quality<select value={s.quality} onChange={e => { app.world.engine.setQuality(e.target.value); set({ quality: e.target.value }); }}><option value="high">High</option><option value="medium">Balanced</option><option value="low">Fast</option></select></label>
+      <label>Picture quality<select value={s.quality} onChange={e => { app.world.engine.setQuality(e.target.value); set({ quality: e.target.value }); }}><option value="high">High</option><option value="medium">Balanced</option></select></label>
       <p class="fine">{a.recordedCount()} recorded voice lines are bundled. Keys: Space play or pause · ← → step · Shift ← → place · M whole garden · G walk.</p>
     </div>}
   </header>;
