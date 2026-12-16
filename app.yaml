@@ -13,7 +13,7 @@ env:
   - name: OPENAI_API_KEY
     valueFrom: hirameki-api-key
   - name: OPENAI_BASE_URL
-    value: "https://api.openai.com/v1"
+    value: "https://us.api.openai.com/v1"
   - name: OPENAI_MODEL_FAST
     value: "gpt-6.1-terra"
   - name: OPENAI_MODEL_DEEP

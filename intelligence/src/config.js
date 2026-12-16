@@ -58,7 +58,7 @@ export function loadConfig(env = process.env, { envFile = existsSync(projectEnv)
     if (u.protocol !== 'https:' && !(u.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(u.hostname))) throw new Error(`${name} must start with https://.`);
     return value.replace(/\/$/, '');
   };
-  const openaiBase = secure('OPENAI_BASE_URL', get('OPENAI_BASE_URL', 'https://api.openai.com/v1'));
+  const openaiBase = secure('OPENAI_BASE_URL', get('OPENAI_BASE_URL', 'https://us.api.openai.com/v1'));
   const timeoutSetting = get('OPENAI_TIMEOUT_MS');
   const timeoutMs = timeoutSetting === '' ? undefined : Number(timeoutSetting);
   if (timeoutMs !== undefined && (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2147483647)) throw new Error('OPENAI_TIMEOUT_MS must be a whole number from 1 to 2147483647.');

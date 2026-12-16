@@ -12,6 +12,8 @@ In the organization's private repository, create your deployment branch, copy th
 
 The supplied `app.yaml` selects the existing OpenAI Responses API provider to preserve the existing live AI and web-research workflows. It references an app resource instead of storing a credential in Git.
 
+Databricks Apps sets `OPENAI_BASE_URL` to `https://us.api.openai.com/v1`, matching [.env.example](.env.example) and the runtime default.
+
 1. In Databricks, create a custom App (suggested name: `takeda-hirameki`).
 2. Store the approved OpenAI API key in a Databricks secret scope (or use the existing approved secret).
 3. In the App's settings/resources, add that secret as a **Secret** app resource. Name its resource key `hirameki-api-key`. The app's service principal needs access to the secret.
