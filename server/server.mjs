@@ -28,6 +28,9 @@ export function createUnified({ env = process.env, port, host, distDir = join(RO
   const server = createServer((req, res) => {
     let path; try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
     if (path === '/api/speak') return speak(req, res, bound);
+    if (path === '/health' || path.startsWith('/api/')) {
+        return intel.handler(req, res);
+    }
     if (path === '/readyz' && req.method === 'GET') {
     res.writeHead(200, {
       'content-type': 'text/plain; charset=utf-8',
