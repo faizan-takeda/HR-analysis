@@ -1,0 +1,709 @@
+{
+  "chapters": [
+    "people",
+    "choose",
+    "discover",
+    "deploy",
+    "grow",
+    "lead",
+    "recognize",
+    "stronger",
+    "plan"
+  ],
+  "modules": [
+    {
+      "id": "choose",
+      "characters": [
+        {
+          "id": "gm",
+          "name": "Rafael",
+          "role": "General Manager"
+        },
+        {
+          "id": "hr",
+          "name": "Amara",
+          "role": "Talent partner"
+        },
+        {
+          "id": "vet",
+          "name": "Hana",
+          "role": "Launch lead, ORZEYFUL"
+        }
+      ],
+      "situations": [
+        "base",
+        "proven",
+        "inside"
+      ],
+      "options": [
+        "a",
+        "b",
+        "c"
+      ],
+      "outcomes": {
+        "base": [
+          "a",
+          "b",
+          "c"
+        ],
+        "proven": [
+          "a",
+          "b",
+          "c"
+        ],
+        "inside": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "authoredQuestions": {
+        "gm": 2,
+        "hr": 2,
+        "vet": 2
+      },
+      "proposal": true
+    },
+    {
+      "id": "discover",
+      "characters": [
+        {
+          "id": "gm",
+          "name": "Paulo",
+          "role": "Country General Manager"
+        },
+        {
+          "id": "hr",
+          "name": "Ingrid",
+          "role": "HR partner"
+        },
+        {
+          "id": "peer",
+          "name": "Lucía",
+          "role": "GM, neighbouring market"
+        }
+      ],
+      "situations": [
+        "base",
+        "pattern",
+        "incentive"
+      ],
+      "options": [
+        "a",
+        "b",
+        "c"
+      ],
+      "outcomes": {
+        "base": [
+          "a",
+          "b",
+          "c"
+        ],
+        "pattern": [
+          "a",
+          "b",
+          "c"
+        ],
+        "incentive": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "authoredQuestions": {
+        "gm": 2,
+        "hr": 2,
+        "peer": 2
+      },
+      "proposal": true
+    },
+    {
+      "id": "deploy",
+      "characters": [
+        {
+          "id": "lead",
+          "name": "Elena",
+          "role": "Launch lead, zasocitinib"
+        },
+        {
+          "id": "vet",
+          "name": "Kofi",
+          "role": "Insights lead, ORZEYFUL"
+        },
+        {
+          "id": "fin",
+          "name": "Mark",
+          "role": "Finance partner"
+        },
+        {
+          "id": "suc",
+          "name": "Sana",
+          "role": "Analyst, Innovation Capability Center"
+        }
+      ],
+      "situations": [
+        "base",
+        "fast",
+        "newskill"
+      ],
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "outcomes": {
+        "base": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "fast": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "newskill": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "authoredQuestions": {
+        "lead": 2,
+        "vet": 2,
+        "fin": 2,
+        "suc": 2
+      },
+      "proposal": true
+    },
+    {
+      "id": "grow",
+      "characters": [
+        {
+          "id": "site",
+          "name": "Stefan",
+          "role": "Site head"
+        },
+        {
+          "id": "ana",
+          "name": "Ana",
+          "role": "Rollout lead"
+        },
+        {
+          "id": "ken",
+          "name": "Kenji",
+          "role": "Deputy rollout lead"
+        }
+      ],
+      "situations": [
+        "base",
+        "inspect",
+        "leaving"
+      ],
+      "options": [
+        "a",
+        "b",
+        "c"
+      ],
+      "outcomes": {
+        "base": [
+          "a",
+          "b",
+          "c"
+        ],
+        "inspect": [
+          "a",
+          "b",
+          "c"
+        ],
+        "leaving": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "authoredQuestions": {
+        "site": 2,
+        "ana": 2,
+        "ken": 2
+      },
+      "proposal": true
+    },
+    {
+      "id": "lead",
+      "characters": [
+        {
+          "id": "pres",
+          "name": "Victoria",
+          "role": "Head of Research"
+        },
+        {
+          "id": "hr",
+          "name": "Samuel",
+          "role": "HR partner"
+        },
+        {
+          "id": "sci",
+          "name": "Noor",
+          "role": "Senior scientist"
+        }
+      ],
+      "situations": [
+        "base",
+        "threat",
+        "missed"
+      ],
+      "options": [
+        "a",
+        "b",
+        "c"
+      ],
+      "outcomes": {
+        "base": [
+          "a",
+          "b",
+          "c"
+        ],
+        "threat": [
+          "a",
+          "b",
+          "c"
+        ],
+        "missed": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "authoredQuestions": {
+        "pres": 2,
+        "hr": 2,
+        "sci": 2
+      },
+      "proposal": true
+    },
+    {
+      "id": "recognize",
+      "characters": [
+        {
+          "id": "head",
+          "name": "Henrik",
+          "role": "Programme head"
+        },
+        {
+          "id": "rew",
+          "name": "Naoko",
+          "role": "Rewards partner"
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "role": "Engineering manager"
+        }
+      ],
+      "situations": [
+        "base",
+        "joint",
+        "credit"
+      ],
+      "options": [
+        "a",
+        "b",
+        "c"
+      ],
+      "outcomes": {
+        "base": [
+          "a",
+          "b",
+          "c"
+        ],
+        "joint": [
+          "a",
+          "b",
+          "c"
+        ],
+        "credit": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "authoredQuestions": {
+        "head": 2,
+        "rew": 2,
+        "omar": 2
+      },
+      "proposal": true
+    },
+    {
+      "id": "stronger",
+      "characters": [
+        {
+          "id": "pm",
+          "name": "Dev",
+          "role": "Partner programme manager"
+        },
+        {
+          "id": "user",
+          "name": "Marta",
+          "role": "Supply planner"
+        },
+        {
+          "id": "eng",
+          "name": "Jiho",
+          "role": "Engineer, Innovation Capability Center"
+        }
+      ],
+      "situations": [
+        "base",
+        "failed",
+        "memory"
+      ],
+      "options": [
+        "a",
+        "b",
+        "c"
+      ],
+      "outcomes": {
+        "base": [
+          "a",
+          "b",
+          "c"
+        ],
+        "failed": [
+          "a",
+          "b",
+          "c"
+        ],
+        "memory": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "authoredQuestions": {
+        "pm": 2,
+        "user": 2,
+        "eng": 2
+      },
+      "proposal": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "T1",
+      "url": "https://www.takeda.com/newsroom/newsreleases/2026/takeda-core-therapeutic-areas-growth-2032/"
+    },
+    {
+      "id": "T2",
+      "url": "https://www.takeda.com/newsroom/newsreleases/2026/changes-to-organizational-structure-and-executive-leadership-team-for-fy2026/"
+    },
+    {
+      "id": "T3",
+      "url": "https://www.takeda.com/investors/events/shareholder-letter-2026/"
+    },
+    {
+      "id": "T4",
+      "url": "https://www.tradingview.com/news/eqs:4020b3185094b:0-takeda-pharmaceutical-company-limited-takeda-announces-next-steps-in-its-transformation-to-strengthen-competitiveness-and-accelerate-future-growth-outlook/"
+    },
+    {
+      "id": "T5",
+      "url": "https://www.sec.gov/Archives/edgar/data/1395064/000139506426000185/a2026_air.htm"
+    },
+    {
+      "id": "T6",
+      "url": "https://jobs.takeda.com/career-growth"
+    },
+    {
+      "id": "T7",
+      "url": "https://www.takeda.com/about/our-company/corporate-philosophy/"
+    },
+    {
+      "id": "T8",
+      "url": "https://assets-dam.takeda.com/image/upload/v1669102076/Hirameki%20Experience/Takeda_Leadership_Behaviors_Overview_nehwgl.pdf"
+    },
+    {
+      "id": "T9",
+      "url": "https://www.takeda.com/our-impact/our-stories/create-the-future-ready-takeda/"
+    },
+    {
+      "id": "T10",
+      "url": "https://sloanreview.mit.edu/projects/takeda-pharmaceutical-reimagining-rd-with-ai/"
+    },
+    {
+      "id": "T11",
+      "url": "https://novoed.com/2026/09/takeda-2026-novie-award-practice-based-learning/"
+    },
+    {
+      "id": "T12",
+      "url": "https://www.takeda.com/jp/our-impact/local-stories/takeda-japan-innovation-center-launch-en/"
+    },
+    {
+      "id": "T13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1395064/000139506426000185/a2026_air.htm"
+    },
+    {
+      "id": "T14",
+      "url": "https://www.takeda.com/investors/annual-integrated-report/our-commitments/"
+    },
+    {
+      "id": "C1",
+      "url": "https://www.acquired.fm/episodes/jensen-huang"
+    },
+    {
+      "id": "C2",
+      "url": "https://www.apple.com/careers/pdf/HBR_How_Apple_Is_Organized_For_Innovation-4.pdf"
+    },
+    {
+      "id": "C3",
+      "url": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices"
+    },
+    {
+      "id": "C4",
+      "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness"
+    },
+    {
+      "id": "C5",
+      "url": "https://rework.withgoogle.com/intl/en/subjects/managers"
+    },
+    {
+      "id": "C6",
+      "url": "https://www.aboutamazon.com/news/workplace/how-amazon-hires"
+    },
+    {
+      "id": "C7",
+      "url": "https://adoption.microsoft.com/files/viva/goals/Understanding-OKRs-vs-Performance.pdf"
+    },
+    {
+      "id": "C8",
+      "url": "https://www.nasa.gov/news-release/nasa-announces-launch-date-and-milestones-for-spacex-flight/"
+    },
+    {
+      "id": "C9",
+      "url": "https://www.tesla.com/careers/manufacturing-development-program"
+    },
+    {
+      "id": "C10",
+      "url": "https://www.careers.jnj.com/en/life-at-jj/professional-development/"
+    },
+    {
+      "id": "C11",
+      "url": "https://www.purdue.edu/newsroom/2023/Q3/purdues-inaugural-lilly-scholars-train-to-become-pharmaceutical-manufacturing-workforce-leaders-of-the-future/"
+    },
+    {
+      "id": "C12",
+      "url": "https://www.jpmorganchase.com/ir/annual-report/2025/ar-ceo-letter-jennifer-piepszak"
+    },
+    {
+      "id": "C13",
+      "url": "https://blog.se.com/life-at-schneider-electric/2023/09/07/discovering-growth-for-a-successful-career/"
+    },
+    {
+      "id": "C14",
+      "url": "https://global.toyota/en/company/vision-and-philosophy/production-system/"
+    },
+    {
+      "id": "C15",
+      "url": "https://www.cio.com/article/4002321/modernas-hr-it-merger-trend-or-exception-to-the-rule.html"
+    },
+    {
+      "id": "C16",
+      "url": "https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=916424"
+    },
+    {
+      "id": "C17",
+      "url": "https://www.army.mil/article/237281/army_to_hold_selection_assessment_program_for_colonels"
+    },
+    {
+      "id": "C18",
+      "url": "https://smeqa.usds.gov/results/round-one/"
+    },
+    {
+      "id": "C19",
+      "url": "https://developer.apple.com/app-store/app-privacy-details/"
+    },
+    {
+      "id": "R1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34968080/"
+    },
+    {
+      "id": "R2",
+      "url": "https://journals.sagepub.com/doi/abs/10.1177/0001839211433562"
+    },
+    {
+      "id": "R3",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20220264"
+    },
+    {
+      "id": "R4",
+      "url": "https://www.nber.org/papers/w24343"
+    },
+    {
+      "id": "R5",
+      "url": "https://www.nber.org/papers/w24360"
+    },
+    {
+      "id": "R6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19594230/"
+    },
+    {
+      "id": "R7",
+      "url": "https://docs.iza.org/dp5020.pdf"
+    },
+    {
+      "id": "R8",
+      "url": "https://doi.org/10.1086/711401"
+    },
+    {
+      "id": "R9",
+      "url": "https://credit.niso.org/"
+    },
+    {
+      "id": "R10",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/job.413"
+    },
+    {
+      "id": "R11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27371161/"
+    },
+    {
+      "id": "R12",
+      "url": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/"
+    },
+    {
+      "id": "R13",
+      "url": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+    },
+    {
+      "id": "R14",
+      "url": "https://www.gao.gov/products/gao-24-105506"
+    },
+    {
+      "id": "R15",
+      "url": "https://llis.nasa.gov/"
+    },
+    {
+      "id": "R16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23516804/"
+    },
+    {
+      "id": "R17",
+      "url": "https://www.senate.gov/legislative/landmark-legislation/civil-rights-act-of-1964/cloture-and-final-passage-of-the-civil-rights-act-of-1964-essay.htm"
+    },
+    {
+      "id": "R18",
+      "url": "https://kinginstitute.stanford.edu/montgomery-bus-boycott"
+    },
+    {
+      "id": "R19",
+      "url": "https://www.nber.org/papers/w31161"
+    },
+    {
+      "id": "R20",
+      "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=67197"
+    },
+    {
+      "id": "R21",
+      "url": "https://journals.aom.org/doi/10.5465/AMJ.2008.31767250"
+    },
+    {
+      "id": "R22",
+      "url": "https://hbr.org/2004/05/the-risky-business-of-hiring-stars"
+    }
+  ],
+  "measures": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13"
+  ],
+  "counts": {
+    "chapters": 9,
+    "modules": 7,
+    "characters": 22,
+    "situations": 21,
+    "outcomes": 66,
+    "authoredQuestions": 44,
+    "evidence": 55,
+    "measures": 13
+  },
+  "files": [
+    {
+      "path": "content/chapters.js",
+      "sha256": "d9955fa21e6d90d5060e3aaed5965568da0a07553cbb006b8db59010a063f017"
+    },
+    {
+      "path": "content/decisions/choose.js",
+      "sha256": "5a5bc78682eae8f6f36a4ca90732a32df8fb78a8e14ba2b9a1fbcad56b74b14d"
+    },
+    {
+      "path": "content/decisions/discover.js",
+      "sha256": "05631ab3153eccdbc2dfef2abc81147793b3f4f2a4a097c81525dabfbb8d5d47"
+    },
+    {
+      "path": "content/decisions/deploy.js",
+      "sha256": "87f1a160d1d1642de5e93154a4e22051950fa5b6b63daba3fb238ab9beb6df4d"
+    },
+    {
+      "path": "content/decisions/grow.js",
+      "sha256": "b823edb70f12d0637c40f68e1cbefae2742167913fac233d9b68a25748970c3a"
+    },
+    {
+      "path": "content/decisions/lead.js",
+      "sha256": "cd994b877335609121261b0a947d353ee184160113dae9e182b95b1317468b25"
+    },
+    {
+      "path": "content/decisions/recognize.js",
+      "sha256": "38663a9f59b1c4c97f7caf094ea9738459dc30c9144452bf0f331544f4035fd8"
+    },
+    {
+      "path": "content/decisions/stronger.js",
+      "sha256": "0bcc3f68662b865f69df3e34994e8ea7603cf3c6e5d3ffa79e3695ace2a9300b"
+    },
+    {
+      "path": "content/plan.js",
+      "sha256": "a5b62e6157f9e8de6d2f59739b5a2c0dcf20f25a1ac90316f8598b21206f3415"
+    },
+    {
+      "path": "content/plan-depth.js",
+      "sha256": "05252bc1412736ddcd66fbd79498d5313df270f631477ab831f2b2307942fe09"
+    },
+    {
+      "path": "content/measures.js",
+      "sha256": "ae27e04cca2775e2a315fafec590768046f01d3e207b5174fa7fbe7d12547b74"
+    },
+    {
+      "path": "content/evidence-takeda.js",
+      "sha256": "e1d21e300295c4e02777e93c6bc730c8bd4ba6bf0f3b4674436dc4a8932ba989"
+    },
+    {
+      "path": "content/evidence-companies-1.js",
+      "sha256": "576f0224fc61d1785419c737a9e4b52bdd61ee8f3a5fd9e3e9e80d234a4bffd8"
+    },
+    {
+      "path": "content/evidence-companies-2.js",
+      "sha256": "992a43b7c2e64a68089fac21c0d2b4f8ee1c3a84d91f8fec920dd966e8e42c62"
+    },
+    {
+      "path": "content/evidence-research.js",
+      "sha256": "82c00e923f44c73809ff3dd84e742e6f7af3ff56d6b2c5c062158b113212e3cd"
+    },
+    {
+      "path": "brief.html",
+      "sha256": "1ff414be33992490e0e50933736b781aa735bb2450e49130df621d25431aae20"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Databricks Apps: command and runtime settings. No build step is required.
+# Before deploying, add a Secret app resource with resource key "hirameki-api-key".
+# Put the actual OpenAI key in that secret, not in this branch or YAML.
+command:
+  - node
+  - start.mjs
+
+env:
+  - name: NO_OPEN
+    value: "1"
+  - name: PROVIDER
+    value: "openai"
+  - name: OPENAI_API_KEY
+    valueFrom: hirameki-api-key
+  - name: OPENAI_BASE_URL
+    value: "https://api.openai.com/v1"
+  - name: OPENAI_MODEL_FAST
+    value: "gpt-6.1-terra"
+  - name: OPENAI_MODEL_DEEP
+    value: "gpt-6.2-sol"
+  - name: BUDGET_USD
+    value: "12"
+  - name: RATE_LIMIT_PER_MIN
+    value: "20"
+
+health_check:
+  path: /health
+  timeout_seconds: 60

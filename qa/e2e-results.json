@@ -1,0 +1,238 @@
+{
+ "when": "2026-12-15T07:36:48.719Z",
+ "browser": "Chromium (headless, software rendering)",
+ "pass": 46,
+ "total": 46,
+ "results": [
+  {
+   "name": "world loads without a load error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "begin: live, guided mode, first place is People",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "sound engine unlocks on the first click",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cover content appears by itself (intro, then facts)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "journey advances by itself to the next essential place (Deploy)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "each person speaks in turn with a subtitle",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "four characters are on stage at Innovation Island",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "decision shows a visible countdown to the proposed call",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "all four options are visible as buttons without any click",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "journey takes the proposed call and shows the authored outcome",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "three meters show result, capability, trust",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "insight, proposal and evidence reveal by themselves",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pause stops playback",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Space resumes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "every button has a visible or accessible name",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "transport shows Back, Play/Pause and Next with text labels",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "rail click goes to Grow in explore mode",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "explore waits at the decision instead of choosing for you",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "choosing \"Kenji leads alone\" shows its authored outcome",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "changing the circumstances resets the decision and replays the new lines",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the new situation line is the canonical one",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "authored question returns the authored answer, labelled as authored",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "own question is answered through the service and labelled demo (no model called)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pressure-test returns a critique and what would change the answer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence opens with the canonical title and a safe external link",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Escape closes the evidence sheet",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "all 66 outcomes and all situation lines render exactly as authored",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the plan place reveals the ask, the rule and the proving grounds by itself",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "whole-garden view shows nine clickable place labels",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "walk mode turns on with a plain-language hint",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "garden film opens and its file is served",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Escape closes the film",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Evidence & action opens",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence library lists all 55 sources",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "search narrows the library",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "source links are https, open in a new tab, noopener",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "thirteen measures",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "plan page shows gates, road map and depth tables",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "challenge returns a grounded answer labelled demo",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "ten prepared hard questions are shown in full",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "research refresh returns items marked unreviewed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "my journey shows progress recorded for Grow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "without WebGL the full strategy is still available",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mobile width has no sideways scrolling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "printable brief renders",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no console errors or page errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

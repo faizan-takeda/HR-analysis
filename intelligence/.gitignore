@@ -1,0 +1,4 @@
+.env
+data/usage.json
+data/research.json
+node_modules/

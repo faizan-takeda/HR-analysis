@@ -1,0 +1,21 @@
+// Build step: derive the list of lines to record from the canonical content. Order = priority.
+const vm = require('vm'), fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..'); const w = {}; w.window = w; vm.createContext(w);
+for (const f of ['chapters.js', 'decisions/choose.js', 'decisions/discover.js', 'decisions/deploy.js', 'decisions/grow.js', 'decisions/lead.js', 'decisions/recognize.js', 'decisions/stronger.js', 'plan.js']) vm.runInContext(fs.readFileSync(path.join(root, 'content', f), 'utf8'), w);
+const T = w.T2030, cast = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'app', 'src', 'cast.json'), 'utf8')), NAR = 'af_heart';
+const L = [], add = (id, voice, text, speed) => L.push({ id, voice, text, speed });
+const voiceOf = (d, c) => cast[d + '.' + c].voice;
+for (const d of Object.values(T.decisions)) for (const c of d.cast) add(`line.${d.id}.base.${c.id}`, voiceOf(d.id, c.id), d.situations[0].lines[c.id]);
+for (const ch of T.chapters) add(`nar.${ch.id}.intro`, NAR, ch.kind === 'decision' ? `${ch.title.join(' ')} ${ch.opportunity}` : ch.kind === 'cover' ? `${ch.title.join(' ')} ${ch.intro} ${ch.question}` : `${ch.title.join(' ')} ${ch.intro}`, 0.96);
+for (const d of Object.values(T.decisions)) add(`nar.${d.id}.brief`, NAR, `${d.you} ${d.brief}`, 0.98);
+for (const d of Object.values(T.decisions)) add(`nar.${d.id}.insight`, NAR, d.insight, 0.95);
+for (const d of Object.values(T.decisions)) for (const s of d.situations) for (const o of d.proposed[s.id].slice(0, 1)) add(`out.${d.id}.${s.id}.${o}`, NAR, `${d.outcomes[s.id][o].title}. ${d.outcomes[s.id][o].text}`);
+for (const d of Object.values(T.decisions)) for (const s of d.situations.slice(1)) for (const c of d.cast) add(`line.${d.id}.${s.id}.${c.id}`, voiceOf(d.id, c.id), s.lines[c.id]);
+for (const d of Object.values(T.decisions)) add(`nar.${d.id}.move`, NAR, `${d.proposal.move} ${d.proposal.line}`, 0.96);
+add('nar.plan.ask', NAR, T.plan.ask.items.join(' '), 0.97); add('nar.plan.rule', NAR, `${T.plan.rule.name}. ${T.plan.rule.text}`, 0.95);
+add('nar.people.premise', NAR, T.chapters[0].premise, 0.96);
+for (const d of Object.values(T.decisions)) for (const s of d.situations) for (const o of d.options) if (o.id !== d.proposed[s.id][0]) add(`out.${d.id}.${s.id}.${o.id}`, NAR, `${d.outcomes[s.id][o.id].title}. ${d.outcomes[s.id][o.id].text}`);
+for (const d of Object.values(T.decisions)) for (const c of d.cast) (d.ask[c.id] || []).forEach((qa, i) => add(`ask.${d.id}.${c.id}.${i}`, voiceOf(d.id, c.id), qa[1]));
+for (const d of Object.values(T.decisions)) for (const s of d.situations.slice(1)) add(`nar.${d.id}.sit.${s.id}`, NAR, s.note);
+fs.writeFileSync(path.join(__dirname, 'voice-lines.json'), JSON.stringify(L, null, 0));
+console.log(L.length, 'lines;', L.reduce((a, l) => a + l.text.split(/\s+/).length, 0), 'words');

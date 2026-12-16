@@ -1,0 +1,148 @@
+{
+ "generated": "2026-12-15T07:35:21.542Z",
+ "note": "Licences are recorded as stated by each source at download time. Confirm before distributing outside Takeda.",
+ "groups": [
+  {
+   "path": "assets/avatars/*.glb",
+   "files": 22,
+   "bytes": 18369708,
+   "what": "22 rigged people, one per character",
+   "source": "Microsoft Rocketbox Avatar Library, https://github.com/microsoft/Microsoft-Rocketbox — MIT licence",
+   "processing": "FBX2glTF 0.9.7 → glTF-Transform: 30 face shapes kept and named, textures resized to 1024 px WebP, meshopt compression",
+   "map": {
+    "choose.gm": "Business_Male_01",
+    "choose.hr": "Business_Female_01",
+    "choose.vet": "Business_Female_04",
+    "discover.gm": "Business_Male_02",
+    "discover.hr": "Business_Female_02",
+    "discover.peer": "Business_Female_03",
+    "deploy.lead": "Female_Adult_09",
+    "deploy.vet": "Business_Male_05",
+    "deploy.fin": "Business_Male_03",
+    "deploy.suc": "Female_Adult_05",
+    "grow.site": "Business_Male_07",
+    "grow.ana": "Female_Adult_14",
+    "grow.ken": "Business_Male_06",
+    "lead.pres": "Medical_Female_02",
+    "lead.hr": "Male_Adult_03",
+    "lead.sci": "Medical_Female_01",
+    "recognize.head": "Business_Male_04",
+    "recognize.rew": "Female_Adult_02",
+    "recognize.omar": "Male_Adult_07",
+    "stronger.pm": "Male_Adult_08",
+    "stronger.user": "Female_Adult_07",
+    "stronger.eng": "Male_Adult_02"
+   }
+  },
+  {
+   "path": "assets/img/portraits/*.webp",
+   "files": 22,
+   "bytes": 33240,
+   "what": "head crops of the same avatars for the story panel",
+   "source": "Microsoft Rocketbox Avatar Library, https://github.com/microsoft/Microsoft-Rocketbox — MIT licence (preview renders)"
+  },
+  {
+   "path": "assets/anim/anim_{f,m}.{json,bin}",
+   "bytes": 4562428,
+   "what": "22 motion clips per sex (idle, talk, listen, nod, shake, think, shrug, present, seated, walk)",
+   "source": "Microsoft Rocketbox Avatar Library, https://github.com/microsoft/Microsoft-Rocketbox — MIT licence (Assets/Animations)",
+   "processing": "baked at 30 fps, stored at 15 fps as 16-bit bone rotations; long talk takes trimmed to 16 s"
+  },
+  {
+   "path": "assets/voice/*.mp3 + manifest.json",
+   "files": 223,
+   "bytes": 13096975,
+   "what": "synthetic speech for canonical lines: narrator plus one distinct voice per character",
+   "source": "generated locally with Kokoro-82M v1.0 ONNX (Apache-2.0), https://github.com/thewh1teagle/kokoro-onnx — the model is not shipped",
+   "processing": "text read from content/ at build time; product names respelled for pronunciation only; loudness normalised; MP3 48 kbit/s mono",
+   "voices": {
+    "choose.gm": "am_michael",
+    "choose.hr": "af_bella",
+    "choose.vet": "af_sarah",
+    "discover.gm": "am_eric",
+    "discover.hr": "bf_emma",
+    "discover.peer": "af_nicole",
+    "deploy.lead": "af_nova",
+    "deploy.vet": "bm_george",
+    "deploy.fin": "am_adam",
+    "deploy.suc": "af_aoede",
+    "grow.site": "bm_lewis",
+    "grow.ana": "af_kore",
+    "grow.ken": "am_liam",
+    "lead.pres": "bf_isabella",
+    "lead.hr": "bm_daniel",
+    "lead.sci": "af_jessica",
+    "recognize.head": "bm_fable",
+    "recognize.rew": "af_river",
+    "recognize.omar": "am_onyx",
+    "stronger.pm": "am_echo",
+    "stronger.user": "bf_alice",
+    "stronger.eng": "am_fenrir"
+   },
+   "narrator": "af_heart",
+   "note": "Synthetic voices. They do not imitate any real person."
+  },
+  {
+   "path": "assets/env/sky_env.hdr, sky.jpg",
+   "what": "captured sky for lighting and backdrop (\"Harties Cliff View\")",
+   "source": "retrieved from https://github.com/BabylonJS/Assets (ibl/harties_cliff_view); the HDRI originates from Poly Haven",
+   "licence": "Poly Haven assets are CC0 — confirm this file against polyhaven.com",
+   "processing": "ground half recoloured to lawn green for bounce light; sun disc clamped; top strip tone-mapped to JPEG"
+  },
+  {
+   "path": "assets/env/grass*.jpg, waternormals.jpg, wood*.jpg",
+   "what": "lawn, water ripple and timber textures",
+   "source": "three.js examples (grasslight-big, waternormals, hardwood2), https://github.com/mrdoob/three.js — repository MIT",
+   "licence": "MIT repository; original provenance of individual example textures is not documented there — confirm before external distribution",
+   "processing": "resized; normal maps derived"
+  },
+  {
+   "path": "assets/env/gravel*.jpg, pebble*.jpg, rock*.jpg",
+   "what": "gravel walks, stream bed, stone",
+   "source": "https://github.com/BabylonJS/Assets (PowerPlant/gravel_a, textures/rockyGround)",
+   "licence": "as stated in that repository (Creative Commons Attribution 4.0 unless noted) — attribution required; confirm",
+   "processing": "recoloured, normal maps derived, rock texture desaturated"
+  },
+  {
+   "path": "assets/env/bark_*.jpg, dirt*.jpg, rock1-3.glb, flower_*.glb + trees chunk",
+   "what": "bark and leaf textures, boulders, flowers; trees are grown at load by the ez-tree library",
+   "source": "@dgreenheck/ez-tree 1.x, https://github.com/dgreenheck/ez-tree — MIT (see its asset README for texture origins)"
+  },
+  {
+   "path": "assets/draco/*",
+   "what": "Draco mesh decoder used for the rock and flower models",
+   "source": "three.js / Google Draco — Apache-2.0"
+  },
+  {
+   "path": "assets/audio/garden.mp3, river.mp3, wood.mp3",
+   "bytes": 3070692,
+   "what": "garden ambience, river, wood construction",
+   "source": "supplied with the original project package; unchanged",
+   "licence": "as held by Takeda / the supplier"
+  },
+  {
+   "path": "assets/video/garden-film.mp4",
+   "bytes": 7766511,
+   "what": "reference film of the original garden",
+   "source": "supplied with the original project package; unchanged"
+  },
+  {
+   "path": "assets/img/logo.png",
+   "what": "Takeda logo",
+   "source": "supplied with the original project package; unchanged"
+  },
+  {
+   "path": "(drawn in code)",
+   "what": "butterfly wings, cherry blossom, compass dial, engraved stones, emblems, Purpose Star, cloud layer, paving",
+   "source": "original, generated procedurally in app/src/world"
+  },
+  {
+   "path": "runtime libraries",
+   "what": "three 0.170 (MIT), preact (MIT), @dgreenheck/ez-tree (MIT), meshopt decoder (MIT); build: vite (MIT)"
+  }
+ ],
+ "totals": {
+  "assetsBytes": 53280441,
+  "distBytes": 4851130
+ }
+}
