@@ -8,10 +8,8 @@ command:
 env:
   - name: NO_OPEN
     value: "1"
-  - name: PROVIDER
-    value: "openai"
   - name: OPENAI_API_KEY
-    valueFrom: hirameki-api-key
+    value: ""
   - name: OPENAI_BASE_URL
     value: "https://us.api.openai.com/v1"
   - name: OPENAI_MODEL_FAST
@@ -24,5 +22,5 @@ env:
     value: "20"
 
 health_check:
-  path: /health
+  path: /readyz
   timeout_seconds: 60

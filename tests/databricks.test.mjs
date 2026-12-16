@@ -66,7 +66,7 @@ test('managed hostname, trusted reverse proxy, and readiness work; untrusted hos
 test('managed deployment serves unchanged JS, content, media, GLB, WASM and blocks traversal', async () => withManaged({}, async port => {
   const html = await request(port, '/', { headers: proxied });
   assert.deepEqual(html.data, readFileSync(join(ROOT, 'dist/index.html')));
-  for (const path of ['/build/main-CPkEpRou.js', '/content/chapters.js', '/assets/voice/manifest.json', '/assets/draco/draco_decoder.wasm', '/assets/avatars/choose.hr.glb', '/assets/audio/garden.mp3', '/brief.html']) {
+  for (const path of ['/build/main-CNB7EXfN.js', '/content/chapters.js', '/assets/voice/manifest.json', '/assets/draco/draco_decoder.wasm', '/assets/avatars/choose.hr.glb', '/assets/audio/garden.mp3', '/brief.html']) {
     assert.equal((await request(port, path, { method: 'HEAD', headers: proxied })).status, 200, path);
   }
   assert.equal((await request(port, '/content/..%2f..%2fpackage.json', { headers: proxied })).status, 404);
@@ -86,6 +86,12 @@ test('existing reference film supports MIME and byte ranges used for playback an
   assert.equal(r.status, 416); assert.equal(r.headers['content-range'], `bytes */${media.length}`);
 }));
 
+test('spoken answers (/api/speak) accept the managed proxy host and reject untrusted hosts and origins', async () => withManaged({}, async port => {
+  assert.equal((await post(port, '/api/speak', { text: 'Hello.', voice: 'not-a-voice' })).status, 400);
+  assert.equal((await post(port, '/api/speak', { text: 'Hello.', voice: 'af_heart' }, { host: 'evil.example' })).status, 403);
+  assert.equal((await post(port, '/api/speak', { text: 'Hello.', voice: 'af_heart' }, { ...proxied, origin: 'https://evil.example' })).status, 403);
+}));
+
 test('all intelligence routes work in managed mock mode', async () => withManaged({}, async port => {
   for (const [path, body] of [
     ['/api/ask', { chapterId: 'lead', situationId: 'base', castId: 'hr', question: 'What is the business risk?' }],
@@ -99,6 +105,7 @@ test('all intelligence routes work in managed mock mode', async () => withManage
 test('managed live provider flow forwards injected key only to provider; tests Q&A, pressure, challenge and sourced research over HTTP', async () => {
   const received = [], secret = 'fake-integration-key-not-for-production', source = 'https://example.org/verified';
   const provider = http.createServer(async (req, res) => {
+    if (req.url.startsWith('/v1/realtime')) { res.writeHead(404).end(); return; } // the spoken-answer connection is not exercised here
     const chunks = []; for await (const chunk of req) chunks.push(chunk);
     const body = JSON.parse(Buffer.concat(chunks).toString());
     received.push({ path: req.url, auth: req.headers.authorization, body });

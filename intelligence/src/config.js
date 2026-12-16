@@ -22,7 +22,8 @@ function parseEnv(text) {
 export const PRICES = {
   'gpt-6.3-astra': [8, 40], 'gpt-6.2-astra': [8, 40], 'gpt-6.2-sol': [2, 10], 'gpt-6.1-terra': [1, 5],
   'gpt-6-luna': [.1, .5], 'gpt-5.6-sol': [5, 30], 'gpt-5.6-terra': [2, 12], 'gpt-5.4-mini': [.75, 4.5],
-  'gpt-5.4-nano': [.2, 1.25], 'gpt-4.1': [2, 8], 'gpt-4.1-mini': [.4, 1.6], 'gpt-4o-mini': [.15, .6]
+  'gpt-5.4-nano': [.2, 1.25], 'gpt-4.1': [2, 8], 'gpt-4.1-mini': [.4, 1.6], 'gpt-4o-mini': [.15, .6],
+  'gpt-realtime-2.1-mini': [.6, 20] // spoken answers: output is priced at the audio rate
 };
 export const FALLBACK_PRICE = [10, 50];
 export const SEARCH_CALL_USD = 0.01;

@@ -8,6 +8,7 @@ import { loadConfig } from '../intelligence/src/config.js';
 import { loadKnowledge } from '../intelligence/src/knowledge.js';
 import { createApp } from '../intelligence/src/server.js';
 import { isTrustedHost } from '../intelligence/src/request-host.js';
+import { createSpeech } from './speech.mjs';
 
 export const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream', '.hdr': 'application/octet-stream', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.wasm': 'application/wasm', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
@@ -21,11 +22,12 @@ export function createUnified({ env = process.env, port, host, distDir = join(RO
   loadKnowledge(ROOT); // fail early if the canonical content cannot be read
   let bound = port;
   const intel = createApp(cfg);
-  const publicDir = join(ROOT, 'app', 'public');
+  const publicDir = join(ROOT, 'app', 'public'), speak = createSpeech(join(publicDir, 'assets', 'voice', 'manifest.json'), cfg, intel.budget);
   // dist/ holds the built page and code; media are served straight from app/public so they exist once in the package
   const roots = [['/content/', join(ROOT, 'content')], ['/assets/', join(publicDir, 'assets')], ['/', distDir]];
   const server = createServer((req, res) => {
     let path; try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
+    if (path === '/api/speak') return speak(req, res, bound);
     if (path === '/health' || path.startsWith('/api/')) return intel.handler(req, res);
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { allow: 'GET, HEAD' }).end(); return; }
     if (!isTrustedHost(req, cfg, bound)) { res.writeHead(403).end('Unexpected Host header.'); return; }

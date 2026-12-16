@@ -111,7 +111,7 @@ export async function ask(castId, question, authoredIndex = null) {
   }
   if (!alive(t)) return; markProgress(ch.id, { asked: (state.progress[ch.id]?.asked || 0) + 1 });
   set({ speaker: castId, caption: { who: person.name, role: person.role, text: answer } }); world.setSpeaker(castId);
-  await world.audio.say(voiceId || 'none', answer); if (!alive(t)) return;
+  await world.audio.say(voiceId || 'none', answer, { voice: world.audio.voiceOf(`line.${d.id}.base.${castId}`) }); if (!alive(t)) return;
   set({ speaker: null, caption: null, asking: null }); world.setSpeaker(null); world.director.shot(world.director.poses.group(stationOf(ch.id)), 1.6);
   if (wasPlaying && state.mode === 'journey') run(state.stepIndex); else set({ hint: 'Ask a follow-up, ask someone else to respond, or press Play to continue.' });
 }
