@@ -8,7 +8,7 @@ export const state = {
   situationId: 'base', choice: null, speaker: null, caption: null, titleCard: null, countdown: null, hint: null,
   thread: [], asking: null, pressure: null, roam: false, overview: false, flying: false,
   intel: { online: false, mode: 'off', model: '' }, libraryTab: 'strategy', evidenceOpen: null, settingsOpen: false, panelOpen: true,
-  progress: load('hirameki.progress.v1', {}), notes: load('hirameki.notes.v1', {}), reducedMotion: false, quality: 'high', fps: 0
+  progress: load('hirameki.progress.v1', {}), notes: load('hirameki.notes.v1', {}), reducedMotion: false, quality: 'medium', fps: 0
 };
 export function set(patch) { Object.assign(state, typeof patch === 'function' ? patch(state) : patch); for (const f of listeners) f(); }
 export function useStore() { const [, tick] = useState(0); useEffect(() => { const f = () => tick(n => n + 1); listeners.add(f); return () => listeners.delete(f); }, []); return state; }

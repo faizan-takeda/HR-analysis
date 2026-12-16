@@ -3,7 +3,7 @@
 Read this before a demonstration. Items are ordered by how likely they are to matter.
 
 ## Not verified by a person or on real hardware
-1. **Frame rate is unknown.** Everything was rendered in software (no graphics card) at roughly 30 seconds per frame. The scene is heavy: about 1.7 million triangles per frame in the lightest test setting, several million at "High". It chooses a starting quality from the graphics hardware and steps down automatically, but tree and lawn density are fixed at load; on a slow machine add `?quality=low` to the address. Try it on the target laptop first.
+1. **Frame rate is unknown.** Everything was rendered in software (no graphics card) at roughly 30 seconds per frame. The scene is heavy: about 1.7 million triangles per frame in the lightest test setting, several million at "High". It always starts on Balanced (the lowest picture quality offered) and steps High back to Balanced automatically, but tree and lawn density are fixed at load. Try it on the target laptop first.
 2. **Nobody has listened to it.** All 223 voice lines, the ambience mix, ducking, water-by-distance and timber sounds were generated and wired but never heard. Expect to adjust volumes. Synthetic voices may mispronounce names (ORZEYFUL, MIMRYLO, zasocitinib, Lucía, Jiho).
 3. **Motion was checked only as still frames and a stepped simulation.** Camera flights, the butterfly, gestures, blinking and mouth movement have not been watched in real time. Mouth movement follows loudness, not phonemes, so it will look approximate.
 4. **Browsers.** Tested only in headless Chromium. Chrome and Edge should behave the same; Safari and Firefox are untested. 3D on phones and tablets is untested (the Evidence & action pages were checked at phone width).

@@ -6,6 +6,7 @@
   "description": "Takeda 2030 · Hirameki — a guided 3D learning garden for the people strategy. One command: node start.mjs",
   "scripts": {
     "start": "node start.mjs",
+    "build": "npm --prefix app ci --include=dev && npm --prefix app run build",
     "build:frontend": "npm --prefix app run build",
     "test": "node --test tests/*.test.* && npm --prefix intelligence test",
     "check": "npm --prefix intelligence run check",

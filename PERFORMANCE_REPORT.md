@@ -29,16 +29,15 @@ All runs were in headless Chromium with **software rendering (SwiftShader), one 
 |---|---|---|---|---|---|
 | High | 1.5× | 4096 | bloom, depth of field | 100% | 100% |
 | Balanced | 1× | 2048 | bloom | 55% | 80% |
-| Fast | 0.8× | 1024 | none | 20% | 50% |
 
-- The starting tier comes from the graphics hardware name: dedicated GPU or Apple silicon → High, integrated → Balanced, software → Fast. `?quality=low|medium|high` overrides it.
-- If the frame rate stays under 24 for eight seconds it steps down one tier (resolution, shadows, effects). Lawn and tree density are set at load and do not change without a reload.
+- Every session starts on Balanced. High can be chosen in Settings. There is no lower tier: Balanced is the floor, and URL quality parameters are ignored outside automated test runs.
+- If the frame rate stays under 24 for eight seconds while on High, it steps down to Balanced (resolution, shadows, effects). It never goes below Balanced. Lawn and tree density are set at load and do not change without a reload.
 - People, voices and motion packs load on demand. Trees, lawn, rocks and flowers are instanced. Distant trees use a reduced form and cast no shadows.
 
 ## What to do on the target machine
 
 1. Open the app in Chrome or Edge, start the guided journey, open Settings and note the picture quality it settled on after a minute.
-2. If motion is not smooth, reload with `?quality=low`.
+2. If motion is not smooth on Balanced, reduce the Balanced density values in `app/src/world/engine.js`.
 3. Report the laptop model and the tier; density per tier is one line each in `app/src/world/engine.js`.
 
 Known cost centres if tuning is needed: tree and shrub leaf counts (`plants.js`), lawn instance count, the 4096 shadow map, and depth of field.

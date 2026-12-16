@@ -47,31 +47,14 @@ setInterval(intel.ping, 30000);
   }
 
   try {
-    // High for dedicated GPUs; Balanced for all other normal devices.
-    const gpu = (() => {
-      try {
-        const g = document.createElement('canvas').getContext('webgl2');
-        const e = g.getExtension('WEBGL_debug_renderer_info');
-        return String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '');
-      } catch {
-        return '';
-      }
-    })();
-
-    const requested = params.get('quality');
-
-    const quality = qa
-      ? (requested || 'low')
-      : requested === 'high' || requested === 'medium'
-        ? requested
-        : /nvidia|geforce|rtx|radeon rx|radeon pro|apple m\d|apple gpu/i.test(gpu)
-          ? 'high'
-          : 'medium';
+    // Picture quality always starts on Balanced. Users can still switch to High in Settings.
+    // Automated test runs (?qa) may request their own software-rendering tier.
+    const requested = qa ? params.get('quality') || 'medium' : 'medium';
 
     const world = await createWorld(
       document.getElementById('world'),
       {
-        quality,
+        quality: requested,
         qa,
         onProgress: (p, l) => set({ loadPct: p, loadLabel: l })
       }
@@ -83,7 +66,7 @@ setInterval(intel.ping, 30000);
 
     set({
       reducedMotion: world.director.reduced,
-      quality
+      quality: world.engine.Q.name
     });
 
     if (!qa || !params.has('manual')) world.engine.start();

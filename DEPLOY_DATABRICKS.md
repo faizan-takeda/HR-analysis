@@ -45,7 +45,7 @@ databricks apps deploy takeda-hirameki --source-code-path /Workspace/Users/your-
 
 Or upload the source files to the workspace and use the App's Deploy button with that folder. The App must already exist and the secret resource must already be configured when deploying in live mode.
 
-The App's runtime automatically provides Node.js and the assigned port, URL and proxy. The root manifest intentionally has no automatic `build` script; the compiled frontend is supplied in `dist/`. The YAML starts `node start.mjs`, suppresses browser launch and uses `/health` as the readiness endpoint. No Python, Spark, SQL warehouse, separate backend, npm frontend install or GPU compute is required.
+The App's runtime automatically provides Node.js and the assigned port, URL and proxy. On every deploy Databricks runs the root `npm run build` script, which installs the frontend packages and rebuilds `dist/` from `app/src`, so source changes pushed to Git take effect on the next deploy. This needs outbound access to the npm registry (or your approved mirror) from Databricks. The YAML starts `node start.mjs` and suppresses browser launch. No Python, Spark, SQL warehouse, separate backend or GPU compute is required.
 
 ## 4. Verify after deployment
 
@@ -68,7 +68,7 @@ npm --prefix app ci
 npm run build:frontend
 ```
 
-The final two commands are only needed to rebuild after deliberately editing the frontend. The development build command was renamed from `build` to `build:frontend` to avoid Databricks automatically rebuilding already-compiled assets. The original desktop launchers still work; there is no managed-runtime binding or proxy allowance without Databricks-provided variables.
+The final two commands are only needed to preview a frontend rebuild locally; Databricks runs the same build automatically on deploy. The original desktop launchers still work; there is no managed-runtime binding or proxy allowance without Databricks-provided variables.
 
 ## Official documentation
 

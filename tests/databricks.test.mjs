@@ -66,7 +66,8 @@ test('managed hostname, trusted reverse proxy, and readiness work; untrusted hos
 test('managed deployment serves unchanged JS, content, media, GLB, WASM and blocks traversal', async () => withManaged({}, async port => {
   const html = await request(port, '/', { headers: proxied });
   assert.deepEqual(html.data, readFileSync(join(ROOT, 'dist/index.html')));
-  for (const path of ['/build/main-CNB7EXfN.js', '/content/chapters.js', '/assets/voice/manifest.json', '/assets/draco/draco_decoder.wasm', '/assets/avatars/choose.hr.glb', '/assets/audio/garden.mp3', '/brief.html']) {
+  const bundle = '/' + /build\/main-[\w-]+\.js/.exec(html.data.toString())[0];
+  for (const path of [bundle, '/content/chapters.js', '/assets/voice/manifest.json', '/assets/draco/draco_decoder.wasm', '/assets/avatars/choose.hr.glb', '/assets/audio/garden.mp3', '/brief.html']) {
     assert.equal((await request(port, path, { method: 'HEAD', headers: proxied })).status, 200, path);
   }
   assert.equal((await request(port, '/content/..%2f..%2fpackage.json', { headers: proxied })).status, 404);

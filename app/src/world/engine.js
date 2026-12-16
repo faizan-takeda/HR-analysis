@@ -9,14 +9,17 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 export const QUALITY = {
   high:   { pr: 1.5, shadow: 4096, post: true,  dof: true,  grass: 1.0,  trees: 1.0, far: 1.0 },
   medium: { pr: 1.0, shadow: 2048, post: true,  dof: false, grass: 0.55, trees: 0.8, far: 0.7 },
-  low:    { pr: 0.8, shadow: 1024, post: false, dof: false, grass: 0.2,  trees: 0.5, far: 0.4 },
   qa:     { pr: 1.0, shadow: 1024, post: false, dof: false, grass: 0.05, trees: 0.3, far: 0.08 }   // software-rendered test runs only
   ,qapost: { pr: 1.0, shadow: 1024, post: true, dof: true, grass: 0.05, trees: 0.3, far: 0.08 }
 };
 
 export function webglAvailable() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2')); } catch { return false; } }
 
-export function createEngine(canvas, { quality = 'high', qa = false } = {}) {
+// Balanced is the floor: any unknown tier name (including the retired "low") resolves to it.
+export const qualityTier = name => (Object.hasOwn(QUALITY, name) ? name : 'medium');
+
+export function createEngine(canvas, { quality = 'medium', qa = false } = {}) {
+  quality = qualityTier(quality);
   const Q = { ...QUALITY[quality], name: quality };
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !Q.post, powerPreference: 'high-performance', preserveDrawingBuffer: qa });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -75,7 +78,7 @@ export function createEngine(canvas, { quality = 'high', qa = false } = {}) {
     setFocus(dist, on) { if (bokeh) { bokeh.enabled = !!on; bokeh.uniforms.focus.value = dist; } },
     // step the simulation by a fixed dt (used by automated visual tests so results are repeatable)
     step(dt = 1 / 30, n = 1) { for (let i = 0; i < n; i++) { clock.elapsedTime += dt; renderFrame(dt); } },
-    setQuality(name) { Object.assign(Q, QUALITY[name], { name }); renderer.shadowMap.needsUpdate = true; buildPost(); resize(); },
+    setQuality(name) { name = qualityTier(name); Object.assign(Q, QUALITY[name], { name }); renderer.shadowMap.needsUpdate = true; buildPost(); resize(); },
     resize
   };
 }

@@ -46,4 +46,4 @@ Paths inside the Python scripts point at the build machine and need editing to r
 - **Seated talking** combines a seated lower body with a standing talk clip for the upper body.
 - **Mouth movement is audio-driven** (loudness of the voice channel selects and scales mouth shapes). It is not phoneme-accurate.
 - **Reduced motion** replaces flights with cuts; the story logic is identical, which is also how the end-to-end test runs quickly.
-- **Quality** starts from the graphics hardware name and steps down automatically if the frame rate stays low.
+- **Quality** always starts on Balanced; High is optional in Settings and steps back to Balanced automatically if the frame rate stays low. Balanced is the floor.
